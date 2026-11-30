@@ -32,9 +32,6 @@ Base、CPT 和 SFT checkpoint 正在上传到 Hugging Face。
   <a href="https://huggingface.co/ernie-research/Beers-SFT"><img src="docs/static/images/readme/card_sft_zh.svg" width="32%" alt="SFT model"></a>
 </p>
 
-- [Beers-Base](https://huggingface.co/ernie-research/Beers-base)
-- [Beers-CPT](https://huggingface.co/ernie-research/Beers-CPT)
-- [Beers-SFT](https://huggingface.co/ernie-research/Beers-SFT)
 
 ## <img src="docs/static/images/readme/n04.svg" height="32" align="absmiddle">快速开始
 
