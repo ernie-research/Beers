@@ -1,0 +1,166 @@
+# ============================================================================
+# Transfusion Qwen3-VL 4B 预训练/SFT 配置
+# ============================================================================
+
+train:
+  train_iters: 1000000
+  global_batch_size: 512
+  micro_batch_size: 1
+  eval_iters: 0
+  eval_interval: 1000000              # SFT 阶段不评测
+
+optimizer:
+  lr: 1e-4
+  min_lr: 1e-9
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  weight_decay: 0.0
+  adam_eps: 1e-8
+
+scheduler:
+  lr_warmup_iters: 2000
+  lr_decay_style: WSD
+  lr_wsd_decay_iters: 500
+  lr_wsd_decay_style: cosine
+
+scheduler_config:
+  shift: 1.0              # alpha，按分辨率手动选：256token→1.78, 1024token→2.0, 4096token→4.0
+  timestep_sampling: "shift_logit_norm"  # 或 "shift_uniform"
+  # logit_norm_sigma: 1.0
+  use_loss_reweight: false
+  use_dynamic_noise_scale: true
+  dynamic_noise_ref_tokens: 256
+  dynamic_noise_base_scale: 1.0
+
+checkpoint:
+  save: ./outputs/hi-umm-stage_sft/
+  save_interval: 1000
+  dist_ckpt_strictness: "log_unexpected"
+  # 阶段切换: 加载上一阶段的权重，优化器状态与迭代数从头开始
+  load: ./outputs/hi-umm-stage4/
+  load_optim: false
+  finetune: true
+  # ckpt_step: 100000              # 可选: 加载指定步数，默认加载最新 checkpoint
+  # 断点续训 (本阶段中断后恢复): 改为
+  #   load: ./outputs/hi-umm-stage_sft/        # 与 save 相同，自动加载最新 checkpoint
+  #   load_optim: true
+  #   finetune: false
+
+dist:
+  use_megatron_fsdp: false
+  use_torch_fsdp2: false
+
+logger:
+  log_interval: 1
+  log_throughput: true
+  tensorboard_dir: ./outputs/hi-umm-stage_sft/tensorboard
+  log_timers_to_tensorboard: true
+  log_memory_to_tensorboard: true
+  log_throughput_to_tensorboard: true
+  log_l2_norm_grad_to_tensorboard: true
+  throughput_window_size: 10
+
+dataset:
+  seq_length: 8192
+  global_batch_size: 512
+  micro_batch_size: 1
+  packing_buffer_size: 128             # packing buffer，长度方差大时必要
+  num_workers: 8
+  shuffle_buffer_size: 32             # shuffle 缓冲(每worker)，调小以缩短启动预热、减小早期吞吐波动
+  dataloader_save: ./outputs/hi-umm-stage_sft/    # 续训时恢复数据迭代位置，需与 checkpoint.save 一致
+  dataloader_resume_mode: exact       # 同目录续训完整恢复数据状态；drop_pending 仅用于显式降级
+
+# ============================================================================
+# Transfusion 专属配置
+# ============================================================================
+transfusion:
+  hf_path: ./pretrained/Qwen3-VL-4B-Instruct
+
+  # --------------------------------------------------------------------------
+  # 图像分辨率范围
+  # --------------------------------------------------------------------------
+  gen_min_pixels: 262144               # 生成下界 ~480x480
+  gen_max_pixels: 1048576              # 生成上界 ~544x544
+  und_min_pixels: 50176              # 理解下界 ~512x512
+  und_max_pixels: 4194304             # 理解上界 2048x2048
+  cfg_drop_rate: 0.1                  # CFG 训练: 10% 概率 drop 文本条件
+  editing_cfg_drop_rate: 0.1          # 编辑 CFG 训练: 10% 概率丢弃全部文本，仅保留图像内容
+  # enable_generation_instruction: true  # 生成任务是否追加随机前置指令；false=只使用原始 prompt
+
+  # --------------------------------------------------------------------------
+  # 通用 diffusion head 开关
+  # --------------------------------------------------------------------------
+  # predict_x0: true                   # x0 预测模式（JiT style），默认 false 为 velocity 预测
+
+  # ==========================================================================
+  # ==========================================================================
+
+  # ==========================================================================
+  # [模式 2] Cheers — ViT 统一编码器 + pixel 空间扩散（注释状态）
+  # ==========================================================================
+  # 特点：所有图片（生成+理解）都先加噪再过 ViT，扩散在 pixel 空间进行
+  # 两级 DiT head: diffusion_head_low → hi_gate → diffusion_head_high
+  AdLN_dim: 1024                      # AdaLN 条件注入维度
+  diffusion_head_low_layers: 4        # 两级 DiT head 低层(LM->ViT空间)层数
+  diffusion_head_high_layers: 6       # 两级 DiT head 高层(ViT->pixel空间)层数
+  diffusion_head_high_post_layers: 3
+  diffusion_head_recompute: true     # diffusion head 重计算节省显存
+  vit_recompute: true                # ViT 重计算（cheers 下 ViT 参与训练，建议开启）
+  predict_x0: true                   # cheers 使用 x0 预测
+  vision_lr: 1e-5
+  diff_loss_weight: 3.0
+
+  # ==========================================================================
+  # ==========================================================================
+
+  # --------------------------------------------------------------------------
+  # Batch 调度（多模态 round-robin）
+  # --------------------------------------------------------------------------
+  # 每个 key 表示一种模态，value 表示每轮调度中该模态的 micro-batch 数量
+  batch_schedule:
+    text: 32                           # 纯文本
+    understanding: 96                 # 图像理解
+    generation: 384                    # 图像生成
+  batch_schedule_strict: false        # false=允许某流数据不足时跳过
+
+  # --------------------------------------------------------------------------
+  # 多流数据配置（每种模态独立数据 pipeline）
+  # --------------------------------------------------------------------------
+  # 每个 key 对应 batch_schedule 中的模态名，value 指向 MetadatasetV2 YAML
+  data_streams:
+    text: recipe/transfusion/probs/text.example.yaml
+    understanding: recipe/transfusion/probs/understanding.example.yaml
+    generation: recipe/transfusion/probs/generation.example.yaml
+
+# ============================================================================
+# 模型配置
+# ============================================================================
+model:
+  freeze_language_model: false
+  use_flashmask: true
+  # --------------------------------------------------------------------------
+  # ViT 冻结策略（按模式调整）
+  # --------------------------------------------------------------------------
+  freeze_vision_model: false
+  freeze_vision_projection: false
+  # cheers 模式：ViT 必须解冻（参与生成+理解）
+  #freeze_vision_model: false
+  #freeze_vision_projection: false
+  # --------------------------------------------------------------------------
+  # 重计算（activation checkpointing）
+  # --------------------------------------------------------------------------
+  recompute_granularity: full
+  recompute_method: uniform
+  recompute_num_layers: 1             # 每 2 层一组重计算
+  diffusion_head_recompute: true     # cheers 模式建议开启
+
+rng:
+  seed: 64
+
+ddp:
+  grad_reduce_in_fp32: false
+  data_parallel_sharding_strategy: optim_grads
+  overlap_grad_reduce: false
+  overlap_param_gather: true
+
+mixed_precision: "bf16_with_fp8_current_scaling_mixed"

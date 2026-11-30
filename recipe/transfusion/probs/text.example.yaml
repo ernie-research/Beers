@@ -1,0 +1,12 @@
+# Metadataset for the `text` stream (text-only data: task types `text`,
+# `message` and `sft_text`). Text datasets do not reference images.
+__module__: megatron.energon
+__class__: MetadatasetV2
+
+splits:
+  train:
+    blend:
+      - weight: 1.0
+        path: /path/to/datasets/text_corpus
+  val:
+    path: /path/to/datasets/text_corpus

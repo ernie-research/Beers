@@ -1,0 +1,39 @@
+# Python dependencies of the training code.
+#
+# Install PyTorch (CUDA build) and NVIDIA Transformer Engine first, matching
+# your CUDA version; the NGC PyTorch container already ships both.
+# The versions in the comments are the ones the code was last run with.
+
+# torch                    # 2.9
+# transformer-engine       # 2.9  (required by Megatron-Core)
+
+transformers>=4.57.1,<5.0.0
+megatron-energon>=5.2.0
+webdataset
+omegaconf>=2.3.0
+hydra-core>1.3,<=1.3.2
+safetensors
+huggingface_hub
+accelerate
+datasets
+numpy
+pillow
+pyyaml
+jinja2
+tensorboard
+einops
+timm
+qwen-vl-utils
+tqdm
+regex
+six
+rich
+typing-extensions
+nvidia-resiliency-ext
+multi-storage-client
+
+# Optional
+# PyMuPDF      # SVG source images (AGPL-3.0 licensed)
+# matplotlib   # recipe/transfusion/analyze_moe_routing.py
+# pytest       # data/transfusion/test_multi_stream_provider.py
+# FlashMask    # sparse-mask attention kernel, see docs/TRAINING.md

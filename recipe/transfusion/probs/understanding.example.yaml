@@ -1,0 +1,20 @@
+# Metadataset for the `understanding` stream (image captioning / VQA / OCR ...).
+# See generation.example.yaml for the meaning of the fields.
+__module__: megatron.energon
+__class__: MetadatasetV2
+
+splits:
+  train:
+    blend:
+      - weight: 0.5
+        path: /path/to/datasets/caption
+        subflavors:
+          image_root: /path/to/images/caption
+      - weight: 0.5
+        path: /path/to/datasets/vqa
+        subflavors:
+          image_root: /path/to/images/vqa
+  val:
+    path: /path/to/datasets/caption
+    subflavors:
+      image_root: /path/to/images/caption

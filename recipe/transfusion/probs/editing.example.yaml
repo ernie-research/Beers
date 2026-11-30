@@ -1,0 +1,16 @@
+# Metadataset for the `editing` stream (instruction-based image editing).
+# See generation.example.yaml for the meaning of the fields.
+__module__: megatron.energon
+__class__: MetadatasetV2
+
+splits:
+  train:
+    blend:
+      - weight: 1.0
+        path: /path/to/datasets/editing
+        subflavors:
+          image_root: /path/to/images/editing
+  val:
+    path: /path/to/datasets/editing
+    subflavors:
+      image_root: /path/to/images/editing

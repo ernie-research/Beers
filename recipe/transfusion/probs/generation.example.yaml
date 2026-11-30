@@ -1,0 +1,30 @@
+# Metadataset for the `generation` stream (text-to-image).
+#
+# Every `path` is a local Energon WebDataset directory built with
+# tools/build_energon_dataset.py (see docs/DATA.md). `weight` is the sampling
+# ratio between datasets. `subflavors.image_root` is the local folder that
+# relative image paths inside the dataset refer to; omit it when the dataset
+# stores absolute paths or embedded images.
+#
+# NOTE: Energon resolves a relative `path` against the directory of this YAML
+# file, not the working directory. Absolute paths are recommended.
+__module__: megatron.energon
+__class__: MetadatasetV2
+
+splits:
+  train:
+    blend:
+      - weight: 0.7
+        path: /path/to/datasets/t2i_part_001
+        subflavors:
+          image_root: /path/to/images/t2i_part_001
+      - weight: 0.3
+        path: /path/to/datasets/t2i_part_002
+        subflavors:
+          image_root: /path/to/images/t2i_part_002
+  # Evaluation is disabled in the provided configs (eval_iters: 0); the
+  # validation split only has to exist.
+  val:
+    path: /path/to/datasets/t2i_part_001
+    subflavors:
+      image_root: /path/to/images/t2i_part_001

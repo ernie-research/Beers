@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.ipynb_checkpoints/
+
+# Training outputs
+outputs/
+nemo_experiments/
+*.log
+nohup.out
+
+# Local data / weights (never commit)
+datasets/
+pretrained/
+*.tar
+*.tar.idx
+*.safetensors
+*.distcp
+*.pt
+*.pth
+
+# Credentials
+*.secret
+.env
+bos_config.yaml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
