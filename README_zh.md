@@ -14,7 +14,7 @@
 ## <img src="docs/static/images/readme/n01.svg" height="32" align="absmiddle">最新动态
 
 - **[2026.11]** 开源训练代码。
-- 模型权重（Base / CPT / SFT / DPO）、推理代码和论文即将发布，见 [To-Do List](#to-do-list)。
+- Base、CPT 和 SFT 模型权重正在上传到 Hugging Face，详见[模型权重](#模型权重)中的链接。
 
 ## <img src="docs/static/images/readme/n02.svg" height="32" align="absmiddle">简介
 
@@ -24,14 +24,17 @@
 
 ## <img src="docs/static/images/readme/n03.svg" height="32" align="absmiddle">模型权重
 
-我们会在 Hugging Face 上发布训练流程中的四个 checkpoint。
+Base、CPT 和 SFT checkpoint 正在上传到 Hugging Face。
 
 <p align="center">
-  <a href="#模型权重"><img src="docs/static/images/readme/card_base_zh.svg" width="24%" alt="Base model"></a>
-  <a href="#模型权重"><img src="docs/static/images/readme/card_cpt_zh.svg" width="24%" alt="CPT model"></a>
-  <a href="#模型权重"><img src="docs/static/images/readme/card_sft_zh.svg" width="24%" alt="SFT model"></a>
-  <a href="#模型权重"><img src="docs/static/images/readme/card_dpo_zh.svg" width="24%" alt="DPO model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-base"><img src="docs/static/images/readme/card_base_zh.svg" width="32%" alt="Base model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-CPT"><img src="docs/static/images/readme/card_cpt_zh.svg" width="32%" alt="CPT model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-SFT"><img src="docs/static/images/readme/card_sft_zh.svg" width="32%" alt="SFT model"></a>
 </p>
+
+- [Beers-Base](https://huggingface.co/ernie-research/Beers-base)
+- [Beers-CPT](https://huggingface.co/ernie-research/Beers-CPT)
+- [Beers-SFT](https://huggingface.co/ernie-research/Beers-SFT)
 
 ## <img src="docs/static/images/readme/n04.svg" height="32" align="absmiddle">快速开始
 
@@ -54,7 +57,7 @@ Megatron-Bridge 和 Megatron-LM 以源码形式放在 `3rdparty/` 下，包含�
 
 ### 训练
 
-<p align="center"><img src="docs/static/images/readme/pipeline_zh.svg" width="100%" alt="Qwen3-VL-4B → Stage 1 → Stage 2 → Stage 3 (Base) → Stage 4 (CPT) → Stage 5 (SFT) → Stage 6 (DPO)"></p>
+<p align="center"><img src="docs/static/images/readme/pipeline_zh.svg" width="100%" alt="Qwen3-VL-4B → Stage 1 → Stage 2 → Stage 3 (Base) → Stage 4 (CPT) → Stage 5 (SFT)"></p>
 
 **1. 准备主干模型。** 下载 Qwen3-VL-4B-Instruct 并转换为 Megatron 格式：
 
@@ -108,8 +111,6 @@ python recipe/transfusion/export_transfusion_ckpt.py \
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Base model 权重 <sub>（Stage 3 之后）</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; CPT model 权重 <sub>（Stage 4 之后）</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; SFT model 权重 <sub>（Stage 5 之后）</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; DPO 训练代码<br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; DPO model 权重 <sub>（Stage 6 之后）</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; 推理代码<br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; 论文
 </p>

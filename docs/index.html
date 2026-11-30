@@ -146,7 +146,7 @@
 
   /* ---------- Open weights: three glasses, filled by training stage ---------- */
   .weights-intro { color: var(--malt); margin: 0 0 22px; max-width: 820px; }
-  .weights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .weights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .ckpt { position: relative; display: flex; flex-direction: column; padding: 24px 22px 20px; border-radius: 24px;
     background: linear-gradient(180deg, #fffdf8, var(--cream)); border: 1px solid #ecd3a6;
     box-shadow: 0 12px 30px rgba(140,74,12,.1); transition: transform .25s, box-shadow .25s; }
@@ -297,7 +297,7 @@
   .note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
 
   /* ---------- Training: stage timeline, recipe, donuts ---------- */
-  .timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 26px 0 8px; position: relative; }
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 26px 0 8px; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 8.33%; right: 8.33%; top: 17px; height: 4px; border-radius: 4px;
     background: linear-gradient(90deg, var(--gold), var(--amber), var(--malt)); }
   .step { position: relative; text-align: center; padding: 44px 6px 0; }
@@ -530,7 +530,7 @@
 
 <section id="weights">
   <div class="sec-head"><h2>Open weights</h2></div>
-  <p class="weights-intro">Four checkpoints from the training pipeline will be released on Hugging Face.
+  <p class="weights-intro">Three checkpoints from the training pipeline are being uploaded to Hugging Face.
   Each glass is filled up to the stage it was taken from.</p>
   <div class="weights">
     <div class="ckpt">
@@ -549,7 +549,7 @@
         <li>no multi-turn or multi-reference editing data yet</li>
         <li>a starting point for further training on your own data</li>
       </ul>
-      <a class="hf" href="#">Hugging Face <small>coming soon</small></a>
+      <a class="hf" href="https://huggingface.co/ernie-research/Beers-base">Hugging Face</a>
     </div>
     <div class="ckpt">
       <div class="ckpt-top">
@@ -567,7 +567,7 @@
         <li>adds multi-turn and multi-reference editing</li>
         <li>adds high-resolution and high-quality synthetic data</li>
       </ul>
-      <a class="hf" href="#">Hugging Face <small>coming soon</small></a>
+      <a class="hf" href="https://huggingface.co/ernie-research/Beers-CPT">Hugging Face</a>
     </div>
     <div class="ckpt">
       <div class="ckpt-top">
@@ -584,24 +584,7 @@
         <li>aimed at image quality, instruction following and output consistency</li>
         <li>generation up to 2048²</li>
       </ul>
-      <a class="hf" href="#">Hugging Face <small>coming soon</small></a>
-    </div>
-    <div class="ckpt">
-      <div class="ckpt-top">
-        <svg class="ckpt-glass" viewBox="0 0 46 60" aria-hidden="true">
-          <defs><clipPath id="glass-dpo"><path d="M6,6 L10,54 Q11,58 15,58 L31,58 Q35,58 36,54 L40,6 Z"/></clipPath></defs>
-          <g clip-path="url(#glass-dpo)"><rect x="0" y="10" width="46" height="50" fill="#c46f12"/></g>
-          <g fill="#fffaf0" stroke="#6b3e1a" stroke-width="1.2"><circle cx="9" cy="8" r="5"/><circle cx="18" cy="5" r="6"/><circle cx="28" cy="6" r="5.5"/><circle cx="37" cy="8" r="5"/></g>
-          <path d="M6,6 L10,54 Q11,58 15,58 L31,58 Q35,58 36,54 L40,6" fill="none" stroke="#6b3e1a" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
-        <div><span class="ckpt-stage">After Stage 6</span><h3>DPO model</h3></div>
-      </div>
-      <p>Direct preference optimization on top of the SFT model, the last stage of the pipeline.</p>
-      <ul>
-        <li>starts from the SFT model</li>
-        <li>DPO training code will be released with it</li>
-      </ul>
-      <a class="hf" href="#">Hugging Face <small>coming soon</small></a>
+      <a class="hf" href="https://huggingface.co/ernie-research/Beers-SFT">Hugging Face</a>
     </div>
   </div>
 </section>
@@ -639,10 +622,10 @@
 
 <section id="training">
   <div class="sec-head"><span class="sec-num">02</span><h2>Training</h2></div>
-  <p class="sec-intro">Six stages. Stage 1 trains only the new
+  <p class="sec-intro">Five stages. Stage 1 trains only the new
   modules on text-to-image (G) and masked image reconstruction (M). From Stage 2 on, the whole model
   is trained jointly with text-only (T) and understanding (U) data, and Stage 3 swaps Mask I2I for
-  instruction-based editing (E). Stage 6 applies DPO to the SFT model.</p>
+  instruction-based editing (E).</p>
 
   <div class="timeline">
     <div class="step"><span class="s">Stage 1</span><b>Warm-up</b><i>10K steps · G, M</i></div>
@@ -650,7 +633,6 @@
     <div class="step"><span class="s">Stage 3</span><b>High-res. pretraining</b><i>150K steps · T, U, G, E</i><a class="rel" href="#weights">Base model</a></div>
     <div class="step"><span class="s">Stage 4</span><b>Capability expansion</b><i>40K steps · T, U, G, E</i><a class="rel" href="#weights">CPT model</a></div>
     <div class="step"><span class="s">Stage 5</span><b>SFT</b><i>10K steps · T, U, G, E</i><a class="rel" href="#weights">SFT model</a></div>
-    <div class="step"><span class="s">Stage 6</span><b>DPO</b><i>preference optimization</i><a class="rel" href="#weights">DPO model</a></div>
   </div>
 
   <h3>Training recipe</h3>

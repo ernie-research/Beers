@@ -14,7 +14,7 @@
 ## <img src="docs/static/images/readme/n01.svg" height="32" align="absmiddle">News
 
 - **[2026.11]** Training code released.
-- Model weights (Base / CPT / SFT / DPO), inference code and the paper are coming soon. See the [To-Do list](#to-do-list).
+- The Base, CPT, and SFT model weights are being uploaded to Hugging Face. See the links in [Model weights](#model-weights).
 
 ## <img src="docs/static/images/readme/n02.svg" height="32" align="absmiddle">Introduction
 
@@ -24,14 +24,17 @@
 
 ## <img src="docs/static/images/readme/n03.svg" height="32" align="absmiddle">Model weights
 
-Four checkpoints from the training pipeline will be released on Hugging Face.
+The Base, CPT, and SFT checkpoints are being uploaded to Hugging Face.
 
 <p align="center">
-  <a href="#model-weights"><img src="docs/static/images/readme/card_base_en.svg" width="24%" alt="Base model"></a>
-  <a href="#model-weights"><img src="docs/static/images/readme/card_cpt_en.svg" width="24%" alt="CPT model"></a>
-  <a href="#model-weights"><img src="docs/static/images/readme/card_sft_en.svg" width="24%" alt="SFT model"></a>
-  <a href="#model-weights"><img src="docs/static/images/readme/card_dpo_en.svg" width="24%" alt="DPO model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-base"><img src="docs/static/images/readme/card_base_en.svg" width="32%" alt="Base model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-CPT"><img src="docs/static/images/readme/card_cpt_en.svg" width="32%" alt="CPT model"></a>
+  <a href="https://huggingface.co/ernie-research/Beers-SFT"><img src="docs/static/images/readme/card_sft_en.svg" width="32%" alt="SFT model"></a>
 </p>
+
+- [Beers-Base](https://huggingface.co/ernie-research/Beers-base)
+- [Beers-CPT](https://huggingface.co/ernie-research/Beers-CPT)
+- [Beers-SFT](https://huggingface.co/ernie-research/Beers-SFT)
 
 ## <img src="docs/static/images/readme/n04.svg" height="32" align="absmiddle">Quick start
 
@@ -56,7 +59,7 @@ Inference code will be released together with the model weights.
 
 ### Training
 
-<p align="center"><img src="docs/static/images/readme/pipeline_en.svg" width="100%" alt="Qwen3-VL-4B → Stage 1 → Stage 2 → Stage 3 (Base) → Stage 4 (CPT) → Stage 5 (SFT) → Stage 6 (DPO)"></p>
+<p align="center"><img src="docs/static/images/readme/pipeline_en.svg" width="100%" alt="Qwen3-VL-4B → Stage 1 → Stage 2 → Stage 3 (Base) → Stage 4 (CPT) → Stage 5 (SFT)"></p>
 
 **1. Prepare the backbone.** Download Qwen3-VL-4B-Instruct and convert it to
 the Megatron format:
@@ -112,8 +115,6 @@ resuming vs. starting the next stage, a 1-GPU smoke test and hardware notes.
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Base model weights <sub>(after Stage 3)</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; CPT model weights <sub>(after Stage 4)</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; SFT model weights <sub>(after Stage 5)</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; DPO training code<br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; DPO model weights <sub>(after Stage 6)</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Inference code<br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Paper
 </p>

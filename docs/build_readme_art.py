@@ -131,15 +131,13 @@ def footer_band():
     )
 
 
-CARDS = {  # key: (glass level, {lang: (stage label, name, two short lines)}); four cards sit in one row
+CARDS = {  # key: (glass level, {lang: (stage label, name, two short lines)}); three cards sit in one row
     "base": (38, {"en": ("AFTER STAGE 3", "Base model", ["Understanding, T2I, editing", "Generation up to 1024²"]),
                   "zh": ("Stage 3 之后", "Base model", ["理解 · 文生图 · 单轮编辑", "生成最高 1024²"])}),
     "cpt": (26, {"en": ("AFTER STAGE 4", "CPT model", ["+ multi-turn & multi-ref editing", "Generation up to 2048²"]),
                  "zh": ("Stage 4 之后", "CPT model", ["新增多轮、多参考图编辑", "生成最高 2048²"])}),
     "sft": (16, {"en": ("AFTER STAGE 5", "SFT model", ["SFT on curated generation data", "Better quality & instructions"]),
                  "zh": ("Stage 5 之后", "SFT model", ["精选生成数据监督微调", "提升画质与指令遵循"])}),
-    "dpo": (10, {"en": ("AFTER STAGE 6", "DPO model", ["DPO on top of the SFT model", "Last stage of the pipeline"]),
-                 "zh": ("Stage 6 之后", "DPO model", ["基于 SFT model 偏好优化", "训练流程的最后一个阶段"])}),
 }
 
 
@@ -147,7 +145,7 @@ def card(key, lang):
     level, text = CARDS[key]
     stage, name, lines = text[lang]
     font = CJK_SERIF if lang == "zh" else SERIF
-    btn = "🤗 Hugging Face · coming soon" if lang == "en" else "🤗 Hugging Face · 即将发布"
+    btn = "🤗 Hugging Face"
     body = "".join(f'<text x="150" y="{124 + i * 24}" text-anchor="middle" font-family="{SANS}" font-size="15" '
                    f'fill="{MALT}">{esc(t)}</text>' for i, t in enumerate(lines))
     return (
@@ -172,20 +170,18 @@ def card(key, lang):
 STAGES = {
     "en": [("BACKBONE", ["Qwen3-VL-4B"], "Instruct"), ("STAGE 1", ["Warm-up"], "10K steps"),
            ("STAGE 2", ["Joint", "pretraining"], "100K steps"), ("STAGE 3", ["High-res.", "pretraining"], "150K steps"),
-           ("STAGE 4", ["Capability", "expansion"], "40K steps"), ("STAGE 5", ["SFT"], "10K steps"),
-           ("STAGE 6", ["DPO"], "preference opt.")],
+           ("STAGE 4", ["Capability", "expansion"], "40K steps"), ("STAGE 5", ["SFT"], "10K steps")],
     "zh": [("主干模型", ["Qwen3-VL-4B"], "Instruct"), ("STAGE 1", ["预热"], "10K steps"),
            ("STAGE 2", ["联合预训练"], "100K steps"), ("STAGE 3", ["高分辨率", "预训练"], "150K steps"),
-           ("STAGE 4", ["能力扩展"], "40K steps"), ("STAGE 5", ["监督微调"], "10K steps"),
-           ("STAGE 6", ["DPO"], "偏好优化")],
+           ("STAGE 4", ["能力扩展"], "40K steps"), ("STAGE 5", ["监督微调"], "10K steps")],
 }
 
 
 def pipeline(lang):
     """Training pipeline: the beer darkens stage by stage; released checkpoints hang below."""
     font = CJK_SERIF if lang == "zh" else SERIF
-    fills = [STOUT, "#ffe6a8", GOLD, HONEY, AMBER, DEEP, "#8a4a0c"]
-    inks = [GOLD, STOUT, STOUT, STOUT, STOUT, FOAM, FOAM]
+    fills = [STOUT, "#ffe6a8", GOLD, HONEY, AMBER, DEEP]
+    inks = [GOLD, STOUT, STOUT, STOUT, STOUT, FOAM]
     w, gap, x0 = 146, 28, 5
     out = []
     for i, (tag, name, sub) in enumerate(STAGES[lang]):
@@ -205,13 +201,13 @@ def pipeline(lang):
                        f'L{ax + gap - 18},90" fill="none" stroke="{MALT}" stroke-width="3" stroke-linecap="round" '
                        'stroke-linejoin="round"/>')
         if i >= 3:
-            label = ["Base model", "CPT model", "SFT model", "DPO model"][i - 3]
+            label = ["Base model", "CPT model", "SFT model"][i - 3]
             cx = x + w / 2
             out.append(f'<path d="M{cx},146 L{cx},164" stroke="{MALT}" stroke-width="2.5" stroke-dasharray="4 4"/>'
                        f'<rect x="{cx - 66}" y="164" width="132" height="34" rx="17" fill="{FOAM}" stroke="{AMBER}" '
                        f'stroke-width="2.5"/><text x="{cx}" y="187" text-anchor="middle" font-family="{SANS}" '
                        f'font-weight="700" font-size="15" fill="{MALT}">🤗 {label}</text>')
-    return (f'<svg {NS} viewBox="0 0 1200 206" width="1200" height="206" role="img" '
+    return (f'<svg {NS} viewBox="0 0 1026 206" width="1026" height="206" role="img" '
             f'aria-label="Training pipeline">{"".join(out)}</svg>')
 
 
