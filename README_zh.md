@@ -105,9 +105,9 @@ python recipe/transfusion/export_transfusion_ckpt.py \
 
 <p>
 <img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <b>训练代码</b><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Base model 权重 <sub>（Stage 3 之后）</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; CPT model 权重 <sub>（Stage 4 之后）</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; SFT model 权重 <sub>（Stage 5 之后）</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-base">Base model 权重</a> <sub>（Stage 3 之后）</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-CPT">CPT model 权重</a> <sub>（Stage 4 之后）</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-SFT">SFT model 权重</a> <sub>（Stage 5 之后）</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; 推理代码<br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; 论文
 </p>

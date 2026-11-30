@@ -109,9 +109,9 @@ resuming vs. starting the next stage, a 1-GPU smoke test and hardware notes.
 
 <p>
 <img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <b>Training code</b><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Base model weights <sub>(after Stage 3)</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; CPT model weights <sub>(after Stage 4)</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; SFT model weights <sub>(after Stage 5)</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-base">Base model weights</a> <sub>(after Stage 3)</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-CPT">CPT model weights</a> <sub>(after Stage 4)</sub><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-SFT">SFT model weights</a> <sub>(after Stage 5)</sub><br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Inference code<br>
 <img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Paper
 </p>
