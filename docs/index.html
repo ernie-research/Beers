@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Models</title>
 <meta name="description" content="Beers is a unified multimodal model that adds pixel-space image generation and editing to a pretrained VLM without a VAE or a separate diffusion model.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beers">
+<meta property="og:title" content="Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Models">
+<meta property="og:description" content="A unified multimodal model that generates and edits images in pixel space &mdash; no VAE, no separate diffusion model.">
+<meta property="og:url" content="https://ernie-research.github.io/Beers/">
+<meta property="og:image" content="https://ernie-research.github.io/Beers/static/images/teaser.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1403">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Models">
+<meta name="twitter:description" content="A unified multimodal model that generates and edits images in pixel space &mdash; no VAE, no separate diffusion model.">
+<meta name="twitter:image" content="https://ernie-research.github.io/Beers/static/images/teaser.jpg">
+<link rel="canonical" href="https://ernie-research.github.io/Beers/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a76513'/%3E%3Cpath d='M8.5 10h10v12h-10z' fill='%23fff8ec'/%3E%3Cpath d='M18.5 12.5h3.2a2.1 2.1 0 0 1 2.1 2.1v3.3a2.1 2.1 0 0 1-2.1 2.1h-3.2' fill='none' stroke='%23fff8ec' stroke-width='2.2'/%3E%3Cpath d='M10 13.5h7' stroke='%23e7a62f' stroke-width='1.4'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#2a1708">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -596,7 +610,7 @@
   step, with bidirectional attention inside the image. A pixel prediction head turns the
   backbone features into clean RGB patches.</p>
   <figure class="card">
-    <img src="static/images/architecture.png" alt="Beers architecture">
+    <img src="static/images/architecture.png" alt="Beers architecture" width="1915" height="699" loading="lazy" decoding="async">
   </figure>
   <div class="features">
     <div class="feature"><span class="n">1</span>
@@ -737,7 +751,7 @@
   (bottom: “add some decoration based on the original image”). Multi-turn editing data only enters
   training in Stage 4.</p>
   <figure class="card">
-    <img src="static/images/multiturn_editing.jpg" alt="Zero-shot multi-turn editing">
+    <img src="static/images/multiturn_editing.jpg" alt="Zero-shot multi-turn editing" width="1737" height="1064" loading="lazy" decoding="async">
     <figcaption>Multi-turn: the model sees the image and text of earlier turns. Single-turn: only the
     current image and instruction.</figcaption>
   </figure>
