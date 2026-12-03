@@ -13,6 +13,7 @@ nohup.out
 # Local data / weights (never commit)
 datasets/
 pretrained/
+/huggingface/
 *.tar
 *.tar.idx
 *.safetensors
