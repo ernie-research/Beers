@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://ernie-research.github.io/Beers/"><img src="https://img.shields.io/badge/Project-Page-d9861c?style=for-the-badge&labelColor=2a1708" alt="Project page"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Paper-coming%20soon-6b3e1a?style=for-the-badge&labelColor=2a1708" alt="Paper"></a>
+  <a href="https://arxiv.org/pdf/2612.03216"><img src="https://img.shields.io/badge/Paper-arXiv-6b3e1a?style=for-the-badge&labelColor=2a1708" alt="Paper"></a>
   <a href="#model-weights"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-on%20Hugging%20Face-f2b544?style=for-the-badge&labelColor=2a1708" alt="Hugging Face weights"></a>
 </p>
 
@@ -52,7 +52,9 @@ FlashMask is recommended for real training runs; see
 
 ### Inference
 
-Inference code will be released together with the model weights.
+Inference code is released together with the model weights: each Hugging Face
+repository listed under [Model weights](#model-weights) ships a `run.py`
+script, and its model card documents the usage.
 
 ### Training
 
@@ -112,8 +114,8 @@ resuming vs. starting the next stage, a 1-GPU smoke test and hardware notes.
 <img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-base">Base model weights</a> <sub>(after Stage 3)</sub><br>
 <img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-CPT">CPT model weights</a> <sub>(after Stage 4)</sub><br>
 <img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://huggingface.co/ernie-research/Beers-SFT">SFT model weights</a> <sub>(after Stage 5)</sub><br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Inference code<br>
-<img src="docs/static/images/readme/todo_open.svg" height="26" align="absmiddle">&nbsp; Paper
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="#inference">Inference code</a><br>
+<img src="docs/static/images/readme/todo_done.svg" height="26" align="absmiddle">&nbsp; <a href="https://arxiv.org/pdf/2612.03216">Paper</a>
 </p>
 
 ## <img src="docs/static/images/readme/n06.svg" height="32" align="absmiddle">Acknowledgement
@@ -138,9 +140,9 @@ If you find Beers useful, please cite:
 
 ```bibtex
 @article{beers2026,
-  title   = {Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Models},
-  author  = {TBD},
-  journal = {arXiv preprint},
+  title   = {Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model},
+  author  = {Zhang, Yiqian and Hao, Xiangzhao and Song, Yi and Zhang, Yichen and Zhang, Zhenyu and Wang, Shijie and Miao, Jiaxu and Wang, Shuohuan and Yu, Jun and Yan, Junchi},
+  journal = {arXiv preprint arXiv:2612.03216},
   year    = {2026}
 }
 ```
